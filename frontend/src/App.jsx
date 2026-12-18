@@ -19,13 +19,11 @@ function readHistory() {
 function MetricCard({ label, value, detail, tone, icon: Icon, index }) {
   return (
     <section className={`metric-card ${tone}`} style={{ animationDelay: `${index * 80}ms` }}>
-      <div className="metric-top">
-        <span className="metric-icon">
-          <Icon size={22} strokeWidth={2} />
-        </span>
-        <span className="metric-label">{label}</span>
+      <div className="metric-label">{label}</div>
+      <div className="metric-value-row">
+        <div className="metric-value" data-value={value}>{value}</div>
+        {tone !== 'none' && <span className="metric-led"></span>}
       </div>
-      <div className="metric-value" data-value={value}>{value}</div>
       <div className="metric-detail">{detail}</div>
     </section>
   );
@@ -192,14 +190,26 @@ export default function App() {
         </div>
         <div className="header-content">
           <div className="eyebrow">SMART MANUFACTURING · QUALITY CONTROL</div>
-          <h1>Product Quality Inspection</h1>
+          <h1>Industrial Quality Inspection</h1>
           <p className="subtitle">AI-powered visual inspection for industrial products</p>
         </div>
         <div className="system-status">
           <span className="status-dot pulse" />
-          <span>System Online</span>
+          <span>System online</span>
         </div>
       </header>
+
+      <nav className="menu-bar">
+        <span>Inspection</span>
+        <span className="menu-separator">|</span>
+        <span>View</span>
+        <span className="menu-separator">|</span>
+        <span>Reports</span>
+        <span className="menu-separator">|</span>
+        <span>Settings</span>
+        <span className="menu-separator">|</span>
+        <span>Help</span>
+      </nav>
 
       <section className="section-heading">
         <div>
@@ -214,67 +224,65 @@ export default function App() {
       </section>
 
       <section className="metrics-grid">
-        <MetricCard
-          label="Good"
-          value={counts.good}
-          detail=""
-          tone="green"
-          icon={CheckCircle2}
-          index={0}
-        />
-        <MetricCard
-          label="Defective"
-          value={counts.defective}
-          detail=""
-          tone="red"
-          icon={XCircle}
-          index={1}
-        />
-        <MetricCard
-          label="Unknown / rejected"
-          value={counts.unknown}
-          detail=""
-          tone="amber"
-          icon={AlertTriangle}
-          index={2}
-        />
-        <MetricCard
-          label="Total inspected"
-          value={counts.total}
-          detail=""
-          tone="blue"
-          icon={Layers}
-          index={3}
-        />
-        <MetricCard
-          label="Yield"
-          value={`${counts.yield.toFixed(1)}%`}
-          detail=""
-          tone="blue"
-          icon={BarChart3}
-          index={4}
-        />
+        <div className="metrics-grid-inner">
+          <MetricCard
+            label="Good products"
+            value={counts.good}
+            detail=""
+            tone="green"
+            icon={CheckCircle2}
+            index={0}
+          />
+          <MetricCard
+            label="Defective products"
+            value={counts.defective}
+            detail=""
+            tone="red"
+            icon={XCircle}
+            index={1}
+          />
+          <MetricCard
+            label="Unknown / rejected"
+            value={counts.unknown}
+            detail=""
+            tone="yellow"
+            icon={AlertTriangle}
+            index={2}
+          />
+          <MetricCard
+            label="Total inspected"
+            value={counts.total}
+            detail=""
+            tone="none"
+            icon={Layers}
+            index={3}
+          />
+          <MetricCard
+            label="Yield"
+            value={`${counts.yield.toFixed(1)}%`}
+            detail=""
+            tone="none"
+            icon={BarChart3}
+            index={4}
+          />
+        </div>
       </section>
 
       <section className="content-grid">
         <div className="panel upload-panel">
           <div className="panel-heading">
-            <div>
-              <div className="eyebrow">IMAGE ANALYSIS</div>
-              <h2>Product Inspection</h2>
-              <p>Upload an image or use camera to run quality inspection.</p>
-            </div>
-            <div className="panel-icon"><FileImage size={22} /></div>
+            <h2>Product inspection</h2>
           </div>
 
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="image/png,image/jpeg,image/webp"
-            onChange={e => chooseFile(e.target.files?.[0])}
-            style={{ display: 'none' }}
-          />
-          <div
+          <div className="panel-content">
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              onChange={e => chooseFile(e.target.files?.[0])}
+              style={{ display: 'none' }}
+            />
+            <div
             className={`dropzone ${isDragging ? 'dragging' : ''} ${preview ? 'has-preview' : ''}`}
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
@@ -325,8 +333,8 @@ export default function App() {
                     <circle cx="67" cy="62" r="2" strokeWidth="1.5"/>
                   </svg>
                 </div>
-                <strong>Drag & drop a product image here</strong>
-                <span>JPG, PNG, WEBP (max 4 MB)</span>
+                <strong>Drop image here or select a file</strong>
+                <span>JPG, PNG, WEBP · Max 4 MB</span>
               </div>
             )}
           </div>
@@ -337,18 +345,22 @@ export default function App() {
               className="browse-button"
               onClick={() => fileInputRef.current?.click()}
             >
-              <Folder size={18} />
-              Browse
+              <Folder size={16} />
+              Browse...
             </button>
             <button
               type="button"
               className="camera-toggle"
               onClick={() => setShowCamera(!showCamera)}
             >
-              <Camera size={18} />
-              Use Camera
+              <Camera size={16} />
+              Use camera
             </button>
           </div>
+
+          {!file && !showCamera && (
+            <div className="no-image-text">No image selected</div>
+          )}
 
           {showCamera && <CameraInspection onCapture={chooseFile} />}
 
@@ -362,25 +374,43 @@ export default function App() {
 
           <div className="threshold-section">
             <div className="threshold-row">
-              <div>
-                <label htmlFor="threshold">Confidence Threshold</label>
-                <p>Minimum confidence required for classification</p>
+              <label htmlFor="threshold">Confidence threshold:</label>
+              <div className="threshold-input-group">
+                <input
+                  type="number"
+                  className="threshold-value"
+                  value={threshold}
+                  min="50"
+                  max="99"
+                  onChange={e => setThreshold(Math.max(50, Math.min(99, Number(e.target.value))))}
+                />
+                <div className="threshold-spinners">
+                  <button
+                    type="button"
+                    className="spinner-up"
+                    onClick={() => setThreshold(Math.min(99, threshold + 1))}
+                  >▲</button>
+                  <button
+                    type="button"
+                    className="spinner-down"
+                    onClick={() => setThreshold(Math.max(50, threshold - 1))}
+                  >▼</button>
+                </div>
               </div>
-              <strong className="threshold-value">{threshold}%</strong>
-            </div>
-            <input
-              id="threshold"
-              className="threshold-slider"
-              type="range"
-              min="50"
-              max="99"
-              value={threshold}
-              onChange={e => setThreshold(Number(e.target.value))}
-            />
-            <div className="threshold-marks">
-              <span>50%</span>
-              <span>75%</span>
-              <span>99%</span>
+              <input
+                id="threshold"
+                className="threshold-slider"
+                type="range"
+                min="50"
+                max="99"
+                value={threshold}
+                onChange={e => setThreshold(Number(e.target.value))}
+              />
+              <div className="threshold-marks">
+                <span>50%</span>
+                <span>75%</span>
+                <span>99%</span>
+              </div>
             </div>
           </div>
 
@@ -391,13 +421,13 @@ export default function App() {
           >
             {busy ? (
               <>
-                <RefreshCw className="spin" size={18} />
+                <RefreshCw className="spin" size={16} />
                 <span>Analyzing...</span>
               </>
             ) : (
               <>
-                <Activity size={18} />
-                <span>Run Inspection</span>
+                <Activity size={16} />
+                <span>Run inspection</span>
               </>
             )}
           </button>
@@ -474,46 +504,44 @@ export default function App() {
               </div>
             </div>
           )}
+          </div>
         </div>
 
         <aside className="panel info-panel">
-          <div className="eyebrow">CLASSIFICATION RULES</div>
-          <h2>Classification Rules</h2>
+          <div className="panel-heading">
+            <h2>Classification rules</h2>
+          </div>
 
-          <div className="rules-list">
+          <div className="panel-content">
+            <div className="rules-list">
             <div className="rule-item good-rule">
-              <CheckCircle2 size={24} />
-              <div>
-                <strong>GOOD</strong>
-                <p>Product is within specification (correct type, complete, no visible defect).</p>
-              </div>
-              <span className="rule-badge">GOOD</span>
+              <span className="rule-led"></span>
+              <span className="rule-text">
+                <strong>GOOD</strong> Recognized good product above confidence threshold.
+              </span>
             </div>
 
             <div className="rule-item bad-rule">
-              <XCircle size={24} />
-              <div>
-                <strong>DEFECTIVE</strong>
-                <p>Product has a visible defect (e.g., damage, missing part, contamination).</p>
-              </div>
-              <span className="rule-badge">DEFECTIVE</span>
+              <span className="rule-led"></span>
+              <span className="rule-text">
+                <strong>DEFECTIVE</strong> Recognized defect above confidence threshold.
+              </span>
             </div>
 
             <div className="rule-item unknown-rule">
-              <AlertTriangle size={24} />
-              <div>
-                <strong>UNKNOWN</strong>
-                <p>Product cannot be reliably classified (e.g., unfamiliar type, unclear view).</p>
-              </div>
-              <span className="rule-badge">UNKNOWN</span>
+              <span className="rule-led"></span>
+              <span className="rule-text">
+                <strong>UNKNOWN</strong> Unrecognized or below confidence threshold.
+              </span>
             </div>
           </div>
 
-          <div className="notice">
-            <AlertTriangle size={18} />
-            <p>
-              <strong>Note:</strong> Confidence alone cannot identify every unfamiliar product.
-            </p>
+            <div className="notice">
+              <AlertTriangle size={18} />
+              <p>
+                <strong>Note:</strong> Confidence alone cannot identify every unfamiliar product.
+              </p>
+            </div>
           </div>
         </aside>
       </section>
@@ -523,13 +551,13 @@ export default function App() {
           <div>
             <div className="eyebrow">AUDIT TRAIL</div>
             <h2>
-              <History size={21} /> Recent Inspections
+              <History size={21} /> Recent inspections
             </h2>
             <p>Inspection history stored locally in browser</p>
           </div>
           <button className="secondary-button" onClick={resetHistory}>
             <Trash2 size={16} />
-            Clear History
+            Clear history
           </button>
         </div>
 
@@ -573,11 +601,8 @@ export default function App() {
       </section>
 
       <footer>
-        <span>Industrial Quality Inspection System</span>
-        <span>·</span>
-        <span>React + FastAPI + TensorFlow</span>
-        <span>·</span>
-        <span>v2.0</span>
+        <span>{busy ? "Inspecting..." : error ? "Error" : result ? "Inspection complete" : "Ready"}</span>
+        <span>Industrial Quality Inspection · v2.0</span>
       </footer>
 
       {toast && (
