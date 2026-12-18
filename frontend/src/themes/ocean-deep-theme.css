@@ -1,0 +1,100 @@
+/* 🌊 DEEP OCEAN THEME - Navy Blue with Teal Accents */
+
+:root {
+  /* Deep Ocean Background */
+  --bg: linear-gradient(135deg, #001f3f 0%, #003d5c 50%, #002240 100%);
+  --surface: rgba(0, 51, 85, 0.95);
+  --surface-glass: rgba(0, 61, 92, 0.7);
+  --surface-subtle: #003d5c;
+  --surface-sunken: #002240;
+
+  /* Ocean Borders */
+  --border: rgba(0, 191, 255, 0.2);
+  --border-strong: rgba(0, 191, 255, 0.4);
+  --border-glass: rgba(0, 191, 255, 0.3);
+
+  /* Ocean Typography */
+  --ink: #e6f7ff;
+  --ink-secondary: #b3e5ff;
+  --ink-muted: #80c9e8;
+  --ink-muted-bg: #5aa5c8;
+
+  /* Teal Accent */
+  --accent: #00bfff;
+  --accent-hover: #00a8e6;
+  --accent-soft: rgba(0, 191, 255, 0.1);
+  --accent-border: rgba(0, 191, 255, 0.4);
+
+  /* Ocean Status Colors */
+  --good: #00e676;
+  --good-bg: rgba(0, 230, 118, 0.1);
+  --good-border: rgba(0, 230, 118, 0.3);
+  --good-hover: #00cc6a;
+
+  --bad: #ff4569;
+  --bad-bg: rgba(255, 69, 105, 0.1);
+  --bad-border: rgba(255, 69, 105, 0.3);
+  --bad-hover: #e63d5e;
+
+  --warn: #ffa726;
+  --warn-bg: rgba(255, 167, 38, 0.1);
+  --warn-border: rgba(255, 167, 38, 0.3);
+  --warn-hover: #ff9800;
+
+  --info: #42a5f5;
+  --info-bg: rgba(66, 165, 245, 0.1);
+  --info-border: rgba(66, 165, 245, 0.3);
+  --info-hover: #2196f3;
+
+  /* Underwater Glow Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 191, 255, 0.1);
+  --shadow-md: 0 4px 16px rgba(0, 191, 255, 0.15), 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 32px rgba(0, 191, 255, 0.2), 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 16px 48px rgba(0, 191, 255, 0.25), 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* Underwater Bubble Effect */
+@keyframes bubbles {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(-100vh) scale(1.5);
+    opacity: 0;
+  }
+}
+
+.app-shell::after {
+  content: '';
+  position: fixed;
+  bottom: -100px;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(circle, rgba(0, 191, 255, 0.1) 2px, transparent 2px);
+  background-size: 100px 100px;
+  animation: bubbles 20s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Wave Pattern */
+.topbar::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  animation: wave 3s ease-in-out infinite;
+}
+
+@keyframes wave {
+  0%, 100% { transform: translateX(-50%); }
+  50% { transform: translateX(0); }
+}

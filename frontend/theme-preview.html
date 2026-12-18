@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme Preview - Industrial Inspection</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: #0a0e27;
+            color: #e0f7ff;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #00ffff, #ff0055, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rainbow 3s ease infinite;
+        }
+        @keyframes rainbow {
+            0%, 100% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(360deg); }
+        }
+        .subtitle {
+            text-align: center;
+            font-size: 18px;
+            color: #a0d8f0;
+            margin-bottom: 60px;
+        }
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        .theme-card {
+            background: rgba(20, 25, 45, 0.9);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .theme-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 255, 255, 0.3);
+            border-color: rgba(0, 255, 255, 0.6);
+        }
+        .theme-preview {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+        .theme-preview.cyberpunk {
+            background: linear-gradient(135deg, #0a0e27, #1a1f3a);
+        }
+        .theme-preview.ocean {
+            background: linear-gradient(135deg, #001f3f, #003d5c);
+        }
+        .theme-preview.sunset {
+            background: linear-gradient(135deg, #ff6b35, #c44569, #6c5b7b);
+        }
+        .theme-preview.matrix {
+            background: #000000;
+        }
+        .theme-preview.nord {
+            background: linear-gradient(135deg, #2e3440, #3b4252);
+        }
+        .theme-preview::after {
+            content: attr(data-emoji);
+            position: absolute;
+            font-size: 100px;
+            bottom: -20px;
+            right: 20px;
+            opacity: 0.3;
+        }
+        .theme-info {
+            padding: 24px;
+        }
+        .theme-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .theme-desc {
+            font-size: 14px;
+            color: #a0d8f0;
+            margin-bottom: 16px;
+        }
+        .theme-colors {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .color-dot {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        .theme-features {
+            font-size: 12px;
+            color: #6b9bb5;
+            line-height: 1.6;
+        }
+        .cta {
+            text-align: center;
+            padding: 40px;
+            background: rgba(0, 255, 255, 0.1);
+            border-radius: 16px;
+            border: 2px solid rgba(0, 255, 255, 0.3);
+        }
+        .cta h2 {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 24px;
+        }
+        .btn {
+            padding: 16px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary {
+            background: #00ffff;
+            color: #0a0e27;
+        }
+        .btn-primary:hover {
+            background: #00e5e5;
+            transform: scale(1.05);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #00ffff;
+            border: 2px solid #00ffff;
+        }
+        .btn-secondary:hover {
+            background: rgba(0, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 5 Stunning Themes</h1>
+        <p class="subtitle">Choose your favorite look for Industrial Quality Inspection</p>
+
+        <div class="theme-grid">
+            <div class="theme-card" onclick="selectTheme('cyberpunk')">
+                <div class="theme-preview cyberpunk" data-emoji="🌆"></div>
+                <div class="theme-info">
+                    <div class="theme-title">🌆 Cyberpunk (Default)</div>
+                    <div class="theme-desc">Neon dark industrial aesthetic</div>
+                    <div class="theme-colors">
+                        <div class="color-dot" style="background: #00ffff;"></div>
+                        <div class="color-dot" style="background: #ff0055;"></div>
+                        <div class="color-dot" style="background: #00ff88;"></div>
+                    </div>
+                    <div class="theme-features">
+                        ✨ Scanline effects<br>
+                        ✨ Neon glows<br>
+                        ✨ Grid background
+                    </div>
+                </div>
+            </div>
+
+            <div class="theme-card" onclick="selectTheme('ocean')">
+                <div class="theme-preview ocean" data-emoji="🌊"></div>
+                <div class="theme-info">
+                    <div class="theme-title">🌊 Deep Ocean</div>
+                    <div class="theme-desc">Navy blue underwater depths</div>
+                    <div class="theme-colors">
+                        <div class="color-dot" style="background: #00bfff;"></div>
+                        <div class="color-dot" style="background: #00e676;"></div>
+                        <div class="color-dot" style="background: #ff4569;"></div>
+                    </div>
+                    <div class="theme-features">
+                        🫧 Bubble animations<br>
+                        🌊 Wave patterns<br>
+                        💎 Underwater glow
+                    </div>
+                </div>
+            </div>
+
+            <div class="theme-card" onclick="selectTheme('sunset')">
+                <div class="theme-preview sunset" data-emoji="🌅"></div>
+                <div class="theme-info">
+                    <div class="theme-title">🌅 Sunset Gradient</div>
+                    <div class="theme-desc">Warm orange to purple</div>
+                    <div class="theme-colors">
+                        <div class="color-dot" style="background: #ff6b35;"></div>
+                        <div class="color-dot" style="background: #c44569;"></div>
+                        <div class="color-dot" style="background: #4ecdc4;"></div>
+                    </div>
+                    <div class="theme-features">
+                        🌄 Animated gradient<br>
+                        ✨ Floating particles<br>
+                        🎨 Warm colors
+                    </div>
+                </div>
+            </div>
+
+            <div class="theme-card" onclick="selectTheme('matrix')">
+                <div class="theme-preview matrix" data-emoji="💚"></div>
+                <div class="theme-info">
+                    <div class="theme-title">💚 Matrix</div>
+                    <div class="theme-desc">Classic hacker aesthetic</div>
+                    <div class="theme-colors">
+                        <div class="color-dot" style="background: #00ff41;"></div>
+                        <div class="color-dot" style="background: #ff0040;"></div>
+                        <div class="color-dot" style="background: #ffff00;"></div>
+                    </div>
+                    <div class="theme-features">
+                        💻 Matrix rain effect<br>
+                        🟢 Neon green glow<br>
+                        📟 Pulsing cursor
+                    </div>
+                </div>
+            </div>
+
+            <div class="theme-card" onclick="selectTheme('nord')">
+                <div class="theme-preview nord" data-emoji="❄️"></div>
+                <div class="theme-info">
+                    <div class="theme-title">❄️ Nord Dark</div>
+                    <div class="theme-desc">Nordic ice blue minimal</div>
+                    <div class="theme-colors">
+                        <div class="color-dot" style="background: #88c0d0;"></div>
+                        <div class="color-dot" style="background: #a3be8c;"></div>
+                        <div class="color-dot" style="background: #bf616a;"></div>
+                    </div>
+                    <div class="theme-features">
+                        ❄️ Frost particles<br>
+                        🌌 Aurora gradient<br>
+                        🧊 Clean minimal
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta">
+            <h2>Ready to See Your New UI?</h2>
+            <p style="margin: 16px 0; font-size: 16px; color: #a0d8f0;">
+                All themes are installed and ready! Open the app and use the floating palette button (bottom-right) to switch between themes anytime.
+            </p>
+            <div class="cta-buttons">
+                <a href="http://localhost:5173" class="btn btn-primary">🚀 Open App</a>
+                <button onclick="location.reload()" class="btn btn-secondary">↻ Refresh Preview</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function selectTheme(theme) {
+            localStorage.setItem('app-theme', theme);
+            alert(`✅ ${theme.charAt(0).toUpperCase() + theme.slice(1)} theme selected!\n\nOpen http://localhost:5173 to see it!`);
+        }
+    </script>
+</body>
+</html>

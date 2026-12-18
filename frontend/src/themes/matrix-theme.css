@@ -1,0 +1,102 @@
+/* 💚 MATRIX THEME - Black & Neon Green */
+
+:root {
+  /* Matrix Black Background */
+  --bg: linear-gradient(135deg, #000000 0%, #0d0d0d 50%, #000000 100%);
+  --surface: rgba(10, 20, 10, 0.95);
+  --surface-glass: rgba(15, 30, 15, 0.8);
+  --surface-subtle: #0a0f0a;
+  --surface-sunken: #050a05;
+
+  /* Green Matrix Borders */
+  --border: rgba(0, 255, 65, 0.3);
+  --border-strong: rgba(0, 255, 65, 0.5);
+  --border-glass: rgba(0, 255, 65, 0.4);
+
+  /* Green Typography */
+  --ink: #00ff41;
+  --ink-secondary: #00e539;
+  --ink-muted: #00b82f;
+  --ink-muted-bg: #009926;
+
+  /* Neon Green Accent */
+  --accent: #00ff41;
+  --accent-hover: #00e539;
+  --accent-soft: rgba(0, 255, 65, 0.1);
+  --accent-border: rgba(0, 255, 65, 0.5);
+
+  /* Matrix Status Colors */
+  --good: #00ff88;
+  --good-bg: rgba(0, 255, 136, 0.1);
+  --good-border: rgba(0, 255, 136, 0.4);
+  --good-hover: #00e67a;
+
+  --bad: #ff0040;
+  --bad-bg: rgba(255, 0, 64, 0.1);
+  --bad-border: rgba(255, 0, 64, 0.4);
+  --bad-hover: #e60039;
+
+  --warn: #ffff00;
+  --warn-bg: rgba(255, 255, 0, 0.1);
+  --warn-border: rgba(255, 255, 0, 0.4);
+  --warn-hover: #e6e600;
+
+  --info: #00ffff;
+  --info-bg: rgba(0, 255, 255, 0.1);
+  --info-border: rgba(0, 255, 255, 0.4);
+  --info-hover: #00e6e6;
+
+  /* Matrix Glow */
+  --shadow-sm: 0 0 10px rgba(0, 255, 65, 0.3);
+  --shadow-md: 0 0 20px rgba(0, 255, 65, 0.4), 0 4px 12px rgba(0, 0, 0, 0.8);
+  --shadow-lg: 0 0 30px rgba(0, 255, 65, 0.5), 0 8px 24px rgba(0, 0, 0, 0.9);
+  --shadow-xl: 0 0 40px rgba(0, 255, 65, 0.6), 0 16px 48px rgba(0, 0, 0, 1);
+}
+
+/* Matrix Rain Effect */
+@keyframes matrix-rain {
+  0% {
+    transform: translateY(-100%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+.app-shell::after {
+  content: '0101001010010101010100101010101001010101';
+  position: fixed;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  color: rgba(0, 255, 65, 0.3);
+  line-height: 1.2;
+  word-wrap: break-word;
+  animation: matrix-rain 10s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.2;
+}
+
+/* Glowing Text */
+h1, h2, h3 {
+  text-shadow: 0 0 10px rgba(0, 255, 65, 0.8), 0 0 20px rgba(0, 255, 65, 0.4);
+}
+
+/* Pulsing Cursor Effect */
+@keyframes cursor-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.metric-value::after {
+  content: '█';
+  animation: cursor-blink 1s infinite;
+  color: var(--good);
+  margin-left: 4px;
+}

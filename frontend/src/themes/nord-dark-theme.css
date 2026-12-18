@@ -1,0 +1,89 @@
+/* ❄️ NORD DARK THEME - Nordic Ice Blue */
+
+:root {
+  /* Nord Dark Background */
+  --bg: linear-gradient(135deg, #2e3440 0%, #3b4252 50%, #2e3440 100%);
+  --surface: rgba(46, 52, 64, 0.95);
+  --surface-glass: rgba(59, 66, 82, 0.8);
+  --surface-subtle: #3b4252;
+  --surface-sunken: #2e3440;
+
+  /* Nord Borders */
+  --border: rgba(136, 192, 208, 0.2);
+  --border-strong: rgba(136, 192, 208, 0.4);
+  --border-glass: rgba(136, 192, 208, 0.3);
+
+  /* Nord Typography */
+  --ink: #eceff4;
+  --ink-secondary: #d8dee9;
+  --ink-muted: #81a1c1;
+  --ink-muted-bg: #5e81ac;
+
+  /* Frost Blue Accent */
+  --accent: #88c0d0;
+  --accent-hover: #81a1c1;
+  --accent-soft: rgba(136, 192, 208, 0.1);
+  --accent-border: rgba(136, 192, 208, 0.4);
+
+  /* Nord Aurora Status Colors */
+  --good: #a3be8c;
+  --good-bg: rgba(163, 190, 140, 0.1);
+  --good-border: rgba(163, 190, 140, 0.3);
+  --good-hover: #90ab7a;
+
+  --bad: #bf616a;
+  --bad-bg: rgba(191, 97, 106, 0.1);
+  --bad-border: rgba(191, 97, 106, 0.3);
+  --bad-hover: #ac545c;
+
+  --warn: #ebcb8b;
+  --warn-bg: rgba(235, 203, 139, 0.1);
+  --warn-border: rgba(235, 203, 139, 0.3);
+  --warn-hover: #d4b77d;
+
+  --info: #81a1c1;
+  --info-bg: rgba(129, 161, 193, 0.1);
+  --info-border: rgba(129, 161, 193, 0.3);
+  --info-hover: #7391ae;
+
+  /* Frost Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(136, 192, 208, 0.1);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5), 0 4px 16px rgba(136, 192, 208, 0.15);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.6), 0 8px 24px rgba(136, 192, 208, 0.2);
+}
+
+/* Frost Particles */
+@keyframes frost-float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-30px) rotate(180deg);
+    opacity: 0.7;
+  }
+}
+
+.app-shell::before {
+  content: '';
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background-image:
+    radial-gradient(circle, rgba(136, 192, 208, 0.1) 1px, transparent 1px),
+    radial-gradient(circle, rgba(136, 192, 208, 0.05) 1px, transparent 1px);
+  background-size: 50px 50px, 100px 100px;
+  background-position: 0 0, 25px 25px;
+  animation: frost-float 15s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Aurora Glow on Headers */
+h1, h2 {
+  background: linear-gradient(90deg, #88c0d0, #81a1c1, #5e81ac);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}

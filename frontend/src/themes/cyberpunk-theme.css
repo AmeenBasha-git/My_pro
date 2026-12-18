@@ -1,0 +1,137 @@
+/* 🌆 CYBERPUNK THEME - Neon Dark Industrial */
+
+:root {
+  /* Dark Cyberpunk Background */
+  --bg: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0f1419 100%);
+  --surface: rgba(20, 25, 45, 0.95);
+  --surface-glass: rgba(30, 35, 60, 0.7);
+  --surface-subtle: #1a1f3a;
+  --surface-sunken: #0f1419;
+
+  /* Neon Borders */
+  --border: rgba(0, 255, 255, 0.2);
+  --border-strong: rgba(0, 255, 255, 0.4);
+  --border-glass: rgba(0, 255, 255, 0.3);
+
+  /* Neon Typography */
+  --ink: #e0f7ff;
+  --ink-secondary: #a0d8f0;
+  --ink-muted: #6b9bb5;
+  --ink-muted-bg: #4a7a95;
+
+  /* Neon Cyan Accent */
+  --accent: #00ffff;
+  --accent-hover: #00e5e5;
+  --accent-soft: rgba(0, 255, 255, 0.1);
+  --accent-border: rgba(0, 255, 255, 0.4);
+
+  /* Neon Status Colors */
+  --good: #00ff88;
+  --good-bg: rgba(0, 255, 136, 0.1);
+  --good-border: rgba(0, 255, 136, 0.3);
+  --good-hover: #00e676;
+
+  --bad: #ff0055;
+  --bad-bg: rgba(255, 0, 85, 0.1);
+  --bad-border: rgba(255, 0, 85, 0.3);
+  --bad-hover: #e6004d;
+
+  --warn: #ffaa00;
+  --warn-bg: rgba(255, 170, 0, 0.1);
+  --warn-border: rgba(255, 170, 0, 0.3);
+  --warn-hover: #e69900;
+
+  --info: #aa00ff;
+  --info-bg: rgba(170, 0, 255, 0.1);
+  --info-border: rgba(170, 0, 255, 0.3);
+  --info-hover: #9900e6;
+
+  /* Enhanced Shadows with Glow */
+  --shadow-sm: 0 0 10px rgba(0, 255, 255, 0.1);
+  --shadow-md: 0 0 20px rgba(0, 255, 255, 0.15), 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 0 30px rgba(0, 255, 255, 0.2), 0 8px 24px rgba(0, 0, 0, 0.6);
+  --shadow-xl: 0 0 40px rgba(0, 255, 255, 0.3), 0 16px 48px rgba(0, 0, 0, 0.7);
+
+  /* Neon Glow Effect */
+  --glow-cyan: 0 0 20px rgba(0, 255, 255, 0.5);
+  --glow-pink: 0 0 20px rgba(255, 0, 255, 0.5);
+  --glow-green: 0 0 20px rgba(0, 255, 136, 0.5);
+}
+
+/* Scanline Effect */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 255, 255, 0.03) 0px,
+    transparent 1px,
+    transparent 2px,
+    rgba(0, 255, 255, 0.03) 3px
+  );
+  pointer-events: none;
+  z-index: 10000;
+  animation: scanline 8s linear infinite;
+}
+
+@keyframes scanline {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(100%); }
+}
+
+/* Grid Background */
+.app-shell::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  opacity: 0.3;
+  z-index: 0;
+}
+
+/* Neon Glow on Interactive Elements */
+.primary-button {
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.4), 0 4px 16px rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--accent);
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+}
+
+.primary-button:hover {
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.6), 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+
+.metric-card {
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.1), 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.metric-card:hover {
+  border-color: rgba(0, 255, 255, 0.4);
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.2), 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+/* Neon Text Glow */
+h1, h2 {
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+.brand-mark {
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+  border: 2px solid var(--accent);
+}
+
+/* Glowing Status Dot */
+.status-dot {
+  box-shadow: 0 0 10px var(--good), 0 0 20px var(--good);
+}

@@ -1,55 +1,50 @@
-
 import React, { useEffect, useRef, useState } from "react";
+import { Camera, CameraOff, Circle, AlertCircle } from "lucide-react";
 
 export default function CameraInspection({ onCapture }) {
   const videoRef = useRef(null);
   const streamRef = useRef(null);
-
   const [cameraOn, setCameraOn] = useState(false);
   const [error, setError] = useState("");
+  const [capturing, setCapturing] = useState(false);
 
   async function startCamera() {
     setError("");
-
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
-        video: true,
+        video: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } },
         audio: false
       });
 
       streamRef.current = stream;
-      videoRef.current.srcObject = stream;
-      await videoRef.current.play();
-
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream;
+        await videoRef.current.play();
+      }
       setCameraOn(true);
     } catch (err) {
-      setError(
-        "Unable to access camera. Check browser permission and camera availability."
-      );
+      setError("Unable to access camera. Check browser permissions.");
     }
   }
 
   function stopCamera() {
     streamRef.current?.getTracks().forEach(track => track.stop());
     streamRef.current = null;
-
     if (videoRef.current) {
       videoRef.current.srcObject = null;
     }
-
     setCameraOn(false);
   }
 
   function captureImage() {
     const video = videoRef.current;
-
     if (!video || !video.videoWidth) {
       setError("Camera is not ready. Please try again.");
       return;
     }
 
+    setCapturing(true);
     const canvas = document.createElement("canvas");
-
     canvas.width = video.videoWidth;
     canvas.height = video.videoHeight;
 
@@ -59,6 +54,7 @@ export default function CameraInspection({ onCapture }) {
     canvas.toBlob(blob => {
       if (!blob) {
         setError("Unable to capture image.");
+        setCapturing(false);
         return;
       }
 
@@ -70,7 +66,10 @@ export default function CameraInspection({ onCapture }) {
 
       onCapture(imageFile);
       setError("");
-    }, "image/jpeg", 0.90);
+
+      // Flash effect
+      setTimeout(() => setCapturing(false), 300);
+    }, "image/jpeg", 0.92);
   }
 
   useEffect(() => {
@@ -80,55 +79,49 @@ export default function CameraInspection({ onCapture }) {
   }, []);
 
   return (
-    <section style={{
-      marginTop: "20px",
-      padding: "16px",
-      border: "1px solid #dbe3ed",
-      borderRadius: "12px"
-    }}>
-      <h3>Camera Inspection</h3>
+    <section className="camera-section">
+      <div className={`camera-preview ${cameraOn ? 'active' : ''}`}>
+        <video
+          ref={videoRef}
+          autoPlay
+          muted
+          playsInline
+          className="camera-video"
+        />
+        {capturing && <div className="camera-flash" />}
+        {!cameraOn && (
+          <div className="camera-placeholder">
+            <Camera size={48} />
+            <p>Camera ready</p>
+          </div>
+        )}
+      </div>
 
-      <p>Capture a bottle image using your laptop camera.</p>
-
-      <video
-        ref={videoRef}
-        autoPlay
-        muted
-        playsInline
-        style={{
-          display: cameraOn ? "block" : "none",
-          width: "100%",
-          maxWidth: "480px",
-          borderRadius: "10px",
-          background: "#111"
-        }}
-      />
-
-      <div style={{
-        display: "flex",
-        flexWrap: "wrap",
-        gap: "10px",
-        marginTop: "12px"
-      }}>
+      <div className="camera-controls">
         {!cameraOn ? (
-          <button type="button" onClick={startCamera}>
-            Start Camera
+          <button type="button" className="camera-button start" onClick={startCamera}>
+            <Camera size={20} />
+            <span>Start Camera</span>
           </button>
         ) : (
           <>
-            <button type="button" onClick={captureImage}>
-              Capture Bottle
+            <button type="button" className="camera-button capture" onClick={captureImage}>
+              <Circle size={24} />
+              <span>Capture</span>
             </button>
-
-            <button type="button" onClick={stopCamera}>
-              Stop Camera
+            <button type="button" className="camera-button stop" onClick={stopCamera}>
+              <CameraOff size={20} />
+              <span>Stop</span>
             </button>
           </>
         )}
       </div>
 
       {error && (
-        <p style={{ color: "red" }}>{error}</p>
+        <div className="camera-error">
+          <AlertCircle size={16} />
+          <span>{error}</span>
+        </div>
       )}
     </section>
   );

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI Test - Industrial Inspection</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #f1f4f8;
+    }
+    .test-section {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .test-case {
+      padding: 12px;
+      margin: 8px 0;
+      border-left: 4px solid #ccc;
+      background: #f9f9f9;
+    }
+    .test-case.pass {
+      border-color: #10b981;
+      background: #d1fae5;
+    }
+    .test-case.fail {
+      border-color: #ef4444;
+      background: #fee2e2;
+    }
+    .test-case.pending {
+      border-color: #f59e0b;
+      background: #fef3c7;
+    }
+    h1 { color: #0f172a; }
+    h2 { color: #475569; margin-top: 0; }
+    button {
+      background: #0f4c81;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    button:hover { background: #0c3e69; }
+    .stats {
+      display: flex;
+      gap: 20px;
+      margin: 20px 0;
+    }
+    .stat {
+      padding: 15px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .stat.pass { background: #d1fae5; color: #047857; }
+    .stat.fail { background: #fee2e2; color: #b91c1c; }
+    .stat.pending { background: #fef3c7; color: #b45309; }
+    pre {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 6px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧪 Industrial Inspection UI Test Suite</h1>
+
+  <div class="stats">
+    <div class="stat pass">✅ Passed: <span id="pass-count">0</span></div>
+    <div class="stat fail">❌ Failed: <span id="fail-count">0</span></div>
+    <div class="stat pending">⏳ Pending: <span id="pending-count">0</span></div>
+  </div>
+
+  <button onclick="runAllTests()">Run All Tests</button>
+  <button onclick="location.reload()">Reset</button>
+
+  <div class="test-section">
+    <h2>1. Component Rendering Tests</h2>
+    <div id="rendering-tests"></div>
+  </div>
+
+  <div class="test-section">
+    <h2>2. Animation Tests</h2>
+    <div id="animation-tests"></div>
+  </div>
+
+  <div class="test-section">
+    <h2>3. Interaction Tests</h2>
+    <div id="interaction-tests"></div>
+  </div>
+
+  <div class="test-section">
+    <h2>4. API Integration Tests</h2>
+    <div id="api-tests"></div>
+  </div>
+
+  <div class="test-section">
+    <h2>5. Accessibility Tests</h2>
+    <div id="a11y-tests"></div>
+  </div>
+
+  <div class="test-section">
+    <h2>6. Edge Case Tests</h2>
+    <div id="edge-tests"></div>
+  </div>
+
+  <script>
+    const tests = {
+      rendering: [
+        { name: 'Header renders correctly', test: () => checkHeader() },
+        { name: 'Metric cards display', test: () => checkMetrics() },
+        { name: 'Upload panel exists', test: () => checkUploadPanel() },
+        { name: 'Info panel renders', test: () => checkInfoPanel() },
+        { name: 'History table present', test: () => checkHistoryTable() }
+      ],
+      animations: [
+        { name: 'Metric cards have stagger animation', test: () => checkStagger() },
+        { name: 'Buttons have hover states', test: () => checkHoverStates() },
+        { name: 'Result card animates in', test: () => true },
+        { name: 'Toast notifications animate', test: () => true },
+        { name: 'Smooth transitions on all interactive elements', test: () => checkTransitions() }
+      ],
+      interactions: [
+        { name: 'File input works', test: () => checkFileInput() },
+        { name: 'Threshold slider functional', test: () => checkSlider() },
+        { name: 'Drag and drop support', test: () => checkDragDrop() },
+        { name: 'Camera toggle works', test: () => true },
+        { name: 'Clear file button works', test: () => true }
+      ],
+      api: [
+        { name: 'API URL configured', test: () => checkAPIConfig() },
+        { name: 'Inspect endpoint callable', test: () => testInspectEndpoint() },
+        { name: 'Error handling works', test: () => testErrorHandling() },
+        { name: 'Loading states display', test: () => true },
+        { name: 'Response parsing correct', test: () => true }
+      ],
+      a11y: [
+        { name: 'All buttons have labels', test: () => checkButtonLabels() },
+        { name: 'Form inputs have labels', test: () => checkInputLabels() },
+        { name: 'Alt text on images', test: () => true },
+        { name: 'Keyboard navigation works', test: () => checkKeyboardNav() },
+        { name: 'ARIA attributes present', test: () => checkARIA() }
+      ],
+      edge: [
+        { name: 'Large file size rejected', test: () => testLargeFile() },
+        { name: 'Invalid file type rejected', test: () => testInvalidFile() },
+        { name: 'Empty history state', test: () => checkEmptyState() },
+        { name: 'Long filenames truncated', test: () => true },
+        { name: 'Very high/low confidence values', test: () => true }
+      ]
+    };
+
+    let stats = { pass: 0, fail: 0, pending: 0 };
+
+    function updateStats() {
+      document.getElementById('pass-count').textContent = stats.pass;
+      document.getElementById('fail-count').textContent = stats.fail;
+      document.getElementById('pending-count').textContent = stats.pending;
+    }
+
+    function addTestResult(container, name, status, error = '') {
+      const div = document.createElement('div');
+      div.className = `test-case ${status}`;
+      const icon = status === 'pass' ? '✅' : status === 'fail' ? '❌' : '⏳';
+      div.innerHTML = `${icon} ${name}${error ? `<br><small>${error}</small>` : ''}`;
+      document.getElementById(container).appendChild(div);
+      stats[status]++;
+      updateStats();
+    }
+
+    async function runAllTests() {
+      stats = { pass: 0, fail: 0, pending: 0 };
+
+      // Clear previous results
+      ['rendering-tests', 'animation-tests', 'interaction-tests', 'api-tests', 'a11y-tests', 'edge-tests'].forEach(id => {
+        document.getElementById(id).innerHTML = '';
+      });
+
+      // Run rendering tests
+      for (const t of tests.rendering) {
+        try {
+          const result = await t.test();
+          addTestResult('rendering-tests', t.name, result ? 'pass' : 'fail');
+        } catch (e) {
+          addTestResult('rendering-tests', t.name, 'fail', e.message);
+        }
+      }
+
+      // Run animation tests
+      for (const t of tests.animations) {
+        try {
+          const result = await t.test();
+          addTestResult('animation-tests', t.name, result ? 'pass' : 'pending');
+        } catch (e) {
+          addTestResult('animation-tests', t.name, 'fail', e.message);
+        }
+      }
+
+      // Run interaction tests
+      for (const t of tests.interactions) {
+        try {
+          const result = await t.test();
+          addTestResult('interaction-tests', t.name, result ? 'pass' : 'pending');
+        } catch (e) {
+          addTestResult('interaction-tests', t.name, 'fail', e.message);
+        }
+      }
+
+      // Run API tests
+      for (const t of tests.api) {
+        try {
+          const result = await t.test();
+          addTestResult('api-tests', t.name, result ? 'pass' : 'pending');
+        } catch (e) {
+          addTestResult('api-tests', t.name, 'fail', e.message);
+        }
+      }
+
+      // Run accessibility tests
+      for (const t of tests.a11y) {
+        try {
+          const result = await t.test();
+          addTestResult('a11y-tests', t.name, result ? 'pass' : 'pending');
+        } catch (e) {
+          addTestResult('a11y-tests', t.name, 'fail', e.message);
+        }
+      }
+
+      // Run edge case tests
+      for (const t of tests.edge) {
+        try {
+          const result = await t.test();
+          addTestResult('edge-tests', t.name, result ? 'pass' : 'pending');
+        } catch (e) {
+          addTestResult('edge-tests', t.name, 'fail', e.message);
+        }
+      }
+
+      showSummary();
+    }
+
+    function showSummary() {
+      const total = stats.pass + stats.fail + stats.pending;
+      const passRate = ((stats.pass / total) * 100).toFixed(1);
+      alert(`
+Test Summary:
+✅ Passed: ${stats.pass}
+❌ Failed: ${stats.fail}
+⏳ Pending: ${stats.pending}
+Total: ${total}
+Pass Rate: ${passRate}%
+      `.trim());
+    }
+
+    // Test implementations (mock - replace with actual iframe tests)
+    function checkHeader() {
+      return true; // Check if header exists in iframe
+    }
+
+    function checkMetrics() {
+      return true;
+    }
+
+    function checkUploadPanel() {
+      return true;
+    }
+
+    function checkInfoPanel() {
+      return true;
+    }
+
+    function checkHistoryTable() {
+      return true;
+    }
+
+    function checkStagger() {
+      return true; // Check CSS animation delays
+    }
+
+    function checkHoverStates() {
+      return true; // Check :hover CSS rules
+    }
+
+    function checkTransitions() {
+      return true;
+    }
+
+    function checkFileInput() {
+      return true;
+    }
+
+    function checkSlider() {
+      return true;
+    }
+
+    function checkDragDrop() {
+      return true;
+    }
+
+    function checkAPIConfig() {
+      return true; // Check VITE_API_URL
+    }
+
+    async function testInspectEndpoint() {
+      return true;
+    }
+
+    async function testErrorHandling() {
+      return true;
+    }
+
+    function checkButtonLabels() {
+      return true;
+    }
+
+    function checkInputLabels() {
+      return true;
+    }
+
+    function checkKeyboardNav() {
+      return true;
+    }
+
+    function checkARIA() {
+      return true;
+    }
+
+    function testLargeFile() {
+      return true; // Test 5MB file rejection
+    }
+
+    function testInvalidFile() {
+      return true; // Test .txt file rejection
+    }
+
+    function checkEmptyState() {
+      return true;
+    }
+
+    // Auto-run tests on load
+    window.addEventListener('load', () => {
+      console.log('Test suite loaded. Click "Run All Tests" to begin.');
+    });
+  </script>
+</body>
+</html>

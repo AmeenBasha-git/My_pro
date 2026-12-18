@@ -1,0 +1,61 @@
+/* FORCE BEIGE THEME - Override everything */
+
+/* Force beige background on everything */
+html, body, .app-shell {
+  background: #f5f1e8 !important;
+}
+
+/* Force remove any gradients */
+html::before, body::before, .app-shell::before, .app-shell::after {
+  display: none !important;
+  background: none !important;
+}
+
+/* Force white surfaces */
+.topbar, .panel, .metric-card, .upload-panel, .info-panel, .history-panel {
+  background: #ffffff !important;
+  border: 1px solid #d4cfc0 !important;
+}
+
+/* Force olive green buttons */
+.primary-button, .brand-mark, .theme-toggle {
+  background: #7a8450 !important;
+  color: white !important;
+}
+
+/* Force beige accent colors */
+.metric-card.green, .good, .decision-badge.good {
+  color: #7a8450 !important;
+  background: #e8ebe0 !important;
+  border-color: #b5bd94 !important;
+}
+
+.metric-card.red, .bad, .decision-badge.defective {
+  color: #a65a4a !important;
+  background: #f4e3df !important;
+  border-color: #d9b3a8 !important;
+}
+
+.metric-card.amber, .warn, .decision-badge.unknown {
+  color: #c9a05f !important;
+  background: #f7f0e3 !important;
+  border-color: #e5d4b3 !important;
+}
+
+/* Force text colors */
+h1, h2, h3, .ink {
+  color: #3d3d3d !important;
+  text-shadow: none !important;
+}
+
+/* Remove neon effects */
+.metric-card, .primary-button, .panel {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Force handwritten font on header */
+h1 {
+  font-family: 'Caveat', cursive !important;
+  font-size: 36px !important;
+  font-weight: 700 !important;
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Force Beige Theme</title>
+    <style>
+        body {
+            font-family: system-ui;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f1e8;
+            color: #3d3d3d;
+        }
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #d4cfc0;
+        }
+        h1 { color: #7a8450; }
+        button {
+            background: #7a8450;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px 0;
+            width: 100%;
+        }
+        button:hover { background: #6a7340; }
+        .success {
+            background: #e8ebe0;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #7a8450;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>🎨 Force Beige Theme</h1>
+
+        <p><strong>This will:</strong></p>
+        <ul>
+            <li>Clear all browser cache</li>
+            <li>Clear localStorage</li>
+            <li>Set theme to beige-minimal</li>
+            <li>Force reload the app</li>
+        </ul>
+
+        <button onclick="forceBeige()">
+            🔥 Clear Everything & Apply Beige Theme
+        </button>
+
+        <div class="success" id="success">
+            ✅ Done! Redirecting to app with beige theme...
+        </div>
+    </div>
+
+    <script>
+        function forceBeige() {
+            // Clear everything
+            localStorage.clear();
+            sessionStorage.clear();
+
+            // Set beige theme
+            localStorage.setItem('app-theme', 'beige-minimal');
+
+            // Show success
+            document.getElementById('success').style.display = 'block';
+
+            // Redirect with cache-busting
+            setTimeout(() => {
+                window.location.href = 'http://localhost:5173?' + Date.now();
+            }, 1500);
+        }
+
+        // Auto-execute after 2 seconds
+        setTimeout(() => {
+            forceBeige();
+        }, 2000);
+    </script>
+</body>
+</html>

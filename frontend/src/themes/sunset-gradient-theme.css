@@ -1,0 +1,94 @@
+/* 🌅 SUNSET GRADIENT THEME - Warm Orange to Purple */
+
+:root {
+  /* Sunset Gradient Background */
+  --bg: linear-gradient(135deg, #ff6b35 0%, #f7931e 25%, #c44569 75%, #6c5b7b 100%);
+  --surface: rgba(60, 50, 70, 0.95);
+  --surface-glass: rgba(80, 65, 95, 0.75);
+  --surface-subtle: #4a3f5a;
+  --surface-sunken: #35304a;
+
+  /* Warm Borders */
+  --border: rgba(247, 147, 30, 0.3);
+  --border-strong: rgba(247, 147, 30, 0.5);
+  --border-glass: rgba(247, 147, 30, 0.4);
+
+  /* Warm Typography */
+  --ink: #fff5f0;
+  --ink-secondary: #ffe6d5;
+  --ink-muted: #d4a89d;
+  --ink-muted-bg: #b8907e;
+
+  /* Orange-Pink Accent */
+  --accent: #ff6b35;
+  --accent-hover: #ff5522;
+  --accent-soft: rgba(255, 107, 53, 0.15);
+  --accent-border: rgba(255, 107, 53, 0.5);
+
+  /* Sunset Status Colors */
+  --good: #4ecdc4;
+  --good-bg: rgba(78, 205, 196, 0.15);
+  --good-border: rgba(78, 205, 196, 0.4);
+  --good-hover: #44b8b0;
+
+  --bad: #ff6b6b;
+  --bad-bg: rgba(255, 107, 107, 0.15);
+  --bad-border: rgba(255, 107, 107, 0.4);
+  --bad-hover: #ee5a52;
+
+  --warn: #ffe66d;
+  --warn-bg: rgba(255, 230, 109, 0.15);
+  --warn-border: rgba(255, 230, 109, 0.4);
+  --warn-hover: #ffd700;
+
+  --info: #a29bfe;
+  --info-bg: rgba(162, 155, 254, 0.15);
+  --info-border: rgba(162, 155, 254, 0.4);
+  --info-hover: #6c5ce7;
+
+  /* Warm Glow Shadows */
+  --shadow-sm: 0 2px 8px rgba(255, 107, 53, 0.2);
+  --shadow-md: 0 4px 16px rgba(255, 107, 53, 0.25), 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 32px rgba(255, 107, 53, 0.3), 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 16px 48px rgba(255, 107, 53, 0.35), 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* Animated Gradient Background */
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+html {
+  background: linear-gradient(135deg, #ff6b35, #f7931e, #c44569, #6c5b7b);
+  background-size: 400% 400%;
+  animation: gradient-shift 15s ease infinite;
+}
+
+/* Glowing Particles */
+@keyframes float-particles {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-20px) translateX(10px);
+    opacity: 0.6;
+  }
+}
+
+.app-shell::before {
+  content: '';
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: float-particles 10s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
