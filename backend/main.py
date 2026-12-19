@@ -3,11 +3,20 @@ import json
 import os
 from pathlib import Path
 from functools import lru_cache
+from threading import Thread
 
 import numpy as np
 from PIL import Image, UnidentifiedImageError
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+
+# ESP32 Hardware Integration
+try:
+    from esp32_bridge import esp32
+    ESP32_AVAILABLE = True
+except ImportError:
+    print("[WARNING] ESP32 bridge not available (install pyserial: pip install pyserial)")
+    ESP32_AVAILABLE = False
 
 BASE_DIR = Path(__file__).resolve().parent
 MODEL_PATH = BASE_DIR / "models" / "quality_model_new.keras"
@@ -36,6 +45,35 @@ app.add_middleware(
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
+
+
+@app.on_event("startup")
+async def startup_event():
+    """Initialize ESP32 connection on startup"""
+    print("=" * 60)
+    print("Industrial Quality Inspection API Starting...")
+    print("=" * 60)
+
+    if ESP32_AVAILABLE:
+        # Try to connect to ESP32 in background (non-blocking)
+        print("\n🔌 Attempting ESP32 connection...")
+        Thread(target=esp32.connect, daemon=True).start()
+        print("   (Check console for connection status)")
+    else:
+        print("\n[WARNING] ESP32 hardware integration disabled")
+        print("   Install pyserial to enable: pip install pyserial")
+
+    print("\n[OK] API server ready")
+    print("=" * 60)
+
+
+@app.on_event("shutdown")
+async def shutdown_event():
+    """Cleanup on shutdown"""
+    print("\n[SHUTDOWN] Shutting down...")
+    if ESP32_AVAILABLE:
+        esp32.disconnect()
+    print("[OK] Cleanup complete")
 
 
 @lru_cache(maxsize=1)
@@ -122,7 +160,7 @@ async def inspect_product(
     else:
         decision = "UNKNOWN"
 
-    return {
+    result = {
         "filename": file.filename or "uploaded-image",
         "predicted_class": predicted_class,
         "decision": decision,
@@ -135,3 +173,9 @@ async def inspect_product(
         },
         "action": "ACCEPT" if decision == "GOOD" else "REJECT"
     }
+
+    # Send to ESP32 hardware controller
+    if ESP32_AVAILABLE:
+        esp32.send(result)
+
+    return result

@@ -14,7 +14,7 @@ from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
 
 BASE_DIR = Path(__file__).resolve().parent
 
-DATASET_PATH = BASE_DIR.parent / "new_dataset"
+DATASET_PATH = BASE_DIR.parent / "augmented_dataset"
 
 MODEL_PATH = BASE_DIR / "models" / "quality_model_new.keras"
 LABELS_PATH = BASE_DIR / "models" / "class_names_new.json"
