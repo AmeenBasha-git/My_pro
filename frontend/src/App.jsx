@@ -297,33 +297,16 @@ export default function App() {
             ) : (
               <div className="drop-content">
                 <div className="upload-icon">
-                  {/* Industrial camera illustration matching image.png */}
-                  <svg width="120" height="80" viewBox="0 0 120 80" fill="none" stroke="currentColor" strokeWidth="1.5">
-                    {/* Lens (left side with ridges) */}
-                    <circle cx="30" cy="40" r="18" strokeWidth="2"/>
-                    <circle cx="30" cy="40" r="14" strokeWidth="1.5"/>
-                    <circle cx="30" cy="40" r="10" strokeWidth="1.5"/>
-                    <circle cx="30" cy="40" r="6" strokeWidth="1.5"/>
-                    <circle cx="30" cy="40" r="3" fill="currentColor"/>
-                    {/* Lens ridges */}
-                    <path d="M 15 30 Q 12 40 15 50" strokeWidth="1.5"/>
-                    <path d="M 18 28 Q 15 40 18 52" strokeWidth="1"/>
-
-                    {/* Camera body (center box) */}
-                    <rect x="45" y="25" width="35" height="30" rx="2" strokeWidth="2"/>
-                    <rect x="48" y="28" width="29" height="24" rx="1" strokeWidth="1" opacity="0.5"/>
-
-                    {/* Cable/connector (right side) */}
-                    <rect x="80" y="35" width="12" height="10" rx="1" strokeWidth="1.5"/>
-                    <line x1="92" y1="40" x2="100" y2="40" strokeWidth="2" strokeLinecap="round"/>
-                    <line x1="100" y1="40" x2="105" y2="35" strokeWidth="2" strokeLinecap="round"/>
-                    <line x1="100" y1="40" x2="105" y2="45" strokeWidth="2" strokeLinecap="round"/>
-
-                    {/* Mounting bracket (bottom) */}
-                    <rect x="52" y="55" width="20" height="4" rx="1" strokeWidth="1.5"/>
-                    <circle cx="57" cy="62" r="2" strokeWidth="1.5"/>
-                    <circle cx="67" cy="62" r="2" strokeWidth="1.5"/>
-                  </svg>
+                  <img
+                    src="/camera-icon.png"
+                    alt="Camera"
+                    style={{
+                      width: '180px',
+                      height: 'auto',
+                      opacity: 0.9,
+                      filter: 'grayscale(100%) brightness(0.6) contrast(1.2)'
+                    }}
+                  />
                 </div>
                 <strong>Drag & drop a product image here</strong>
                 <span>JPG, PNG, WEBP (max 4 MB)</span>
